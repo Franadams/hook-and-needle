@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claude-local.js tests</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; background: #fff; color: #222; }
+  .pass { color: #1b6e3a; } .fail { color: #b3261e; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>claude-local.js tests</h1>
+<p>Open this page through a local web server (for example <code>python3 -m http.server</code> in the project folder, then <code>/tests/shim.html</code>). It checks the stand-in's storage and read-aloud with a fake speech engine.</p>
+<pre id="out">running…</pre>
+<script>
+  // a fake speech engine that behaves like the browser's: one utterance at a time, cancel() reports 'interrupted'
+  const fake = {
+    queue: [], cur: null, auto: true,
+    speak(u) { this.queue.push(u); if (!this.cur) this.next(); },
+    next() {
+      const u = this.queue.shift();
+      this.cur = u || null;
+      if (!u) return;
+      setTimeout(() => {
+        if (this.cur !== u) return;
+        if (u.onstart) u.onstart({});
+        if (this.auto) setTimeout(() => { if (this.cur !== u) return; this.cur = null; if (u.onend) u.onend({}); if (!this.cur) this.next(); }, 5);
+      }, 5);
+    },
+    cancel() {
+      const all = [this.cur, ...this.queue].filter(Boolean);
+      this.cur = null; this.queue = [];
+      all.forEach(u => setTimeout(() => { if (u.onerror) u.onerror({ error: 'interrupted' }); }, 1));
+    },
+    cutOff() { const u = this.cur; this.cur = null; this.queue = []; if (u && u.onerror) u.onerror({ error: 'interrupted' }); },
+    getVoices() { return []; }, pause() {}, resume() {},
+  };
+  Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+  try { localStorage.removeItem('hn-demo-seeded'); } catch (_) {}
+</script>
+<script src="../claude-local.js"></script>
+<script>
+  const results = [];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function check(name, ok, detail) { results.push({ name, ok: !!ok, detail }); }
+  async function rejects(p) { try { await p; return null; } catch (e) { return e; } }
+
+  async function main() {
+    // ---------- storage ----------
+    const db = await window.claude.use('db');
+    check('db is available', !!db);
+    const col = db.collection('data/users/local');
+    let snap = null;
+    col.onSnapshot(s => { snap = s; }, e => check('no snapshot error', false, e));
+    for (let i = 0; i < 40 && !snap; i++) await sleep(25);
+    check('first snapshot arrives', !!snap);
+    // demo-board.json isn't next to this page, so seeding fails: it must not be remembered as done
+    check('a failed demo seed is not remembered', localStorage.getItem('hn-demo-seeded') === null);
+    const e1 = await rejects(col.doc('nope').update({ a: 1 }));
+    check('update of a missing doc rejects invalid_argument (the page then uses set)', e1 && e1.code === 'invalid_argument', e1);
+    await col.doc('p1').set({ a: 1, b: 1 });
+    await col.doc('p1').update({ b: 2 });
+    await sleep(20);
+    const p1 = snap.docs.find(d => d.id === 'p1');
+    check('set then update merges', p1 && JSON.stringify(p1.data()) === '{"a":1,"b":2}', p1 && p1.data());
+    await col.doc('p1').delete();
+    await sleep(20);
+    check('delete removes it', !snap.docs.find(d => d.id === 'p1'));
+
+    // ---------- Claude is off in the demo, with a note ----------
+    const sample = await window.claude.use('sample');
+    check('sample is null in the demo', sample === null);
+    await sleep(50);
+    const note = document.querySelector('aside[aria-label="About this version"]');
+    check('the demo note is shown', note && /Demo/.test(note.textContent), note && note.textContent);
+
+    // ---------- read aloud ----------
+    const tts = await window.claude.use('tts');
+    check('tts is available', !!tts);
+    const states = [], lines = [];
+    tts.onState(s => states.push(s.state + (s.reason ? ':' + s.reason : '')));
+    tts.onLine(l => lines.push(l.id));
+
+    await tts.speak([{ text: 'one', id: 's1' }, { text: 'two', id: 's2' }], { rate: 1 });
+    check('a reading fires each line, then ends idle:completed', lines.join() === 's1,s2' && states.join() === 'speaking,idle:completed', { lines, states });
+
+    states.length = 0;
+    fake.auto = false;
+    let p = tts.speak('three');
+    await sleep(30);
+    fake.cutOff(); // something else interrupts the speech
+    let e = await rejects(p);
+    check('cut off from outside: rejects stopped/interrupted and goes idle', e && e.code === 'stopped' && e.reason === 'interrupted' && states[states.length - 1] === 'idle:interrupted', { e, states });
+
+    states.length = 0;
+    p = tts.speak('four');
+    const speakingAtOnce = states.join() === 'speaking';
+    await tts.stop();
+    e = await rejects(p);
+    await sleep(30);
+    check('Stop works before the first word: speaking at once, then idle:viewer_stopped', speakingAtOnce && e && e.code === 'stopped' && e.reason === 'viewer_stopped' && states.join() === 'speaking,idle:viewer_stopped', { e, states });
+
+    fake.auto = true;
+    states.length = 0;
+    const pa = tts.speak('first');
+    const pb = tts.speak('second');
+    const ea = await rejects(pa), eb = await rejects(pb);
+    check('a new reading replaces the old one', ea && ea.code === 'stopped' && ea.reason === 'interrupted' && eb === null, { ea, eb, states });
+
+    // ---------- downloads ----------
+    const dl = await window.claude.use('downloads');
+    check('downloads is available', dl && typeof dl.save === 'function');
+  }
+
+  main().catch(e => check('no crash', false, String(e && e.stack || e))).finally(() => {
+    const out = document.getElementById('out');
+    out.textContent = '';
+    for (const r of results) {
+      const line = document.createElement('div');
+      line.className = r.ok ? 'pass' : 'fail';
+      line.textContent = (r.ok ? 'PASS ' : 'FAIL ') + r.name + (r.ok || r.detail === undefined ? '' : '  ' + JSON.stringify(r.detail));
+      out.append(line);
+    }
+    window.__results = results;
+    document.title = results.every(r => r.ok) ? 'PASS ' + results.length : 'FAIL';
+  });
+</script>
+</body>
+</html>

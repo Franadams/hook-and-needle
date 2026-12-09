@@ -1,0 +1,403 @@
+{
+ "about": "Example projects for the demo. claude-local.js copies them into a new visitor's browser once. *DaysAgo fields become timestamps.",
+ "docs": [
+  {
+   "id": "demo-top",
+   "data": {
+    "kind": "project",
+    "title": "Square-neck puff-sleeve top",
+    "craft": "sewing",
+    "status": "planning",
+    "example": true,
+    "photo": null,
+    "plan": {
+     "summary": "A cropped, close-fitting top with a square neckline and gathered puff sleeves finished with elastic cuffs. Front and back are simple bodice pieces; all the volume comes from the sleeves.",
+     "craftReason": "Crisp woven cotton holds the puff in the sleeves. Crocheted sleeves would droop under their own weight.",
+     "difficulty": 3,
+     "difficultyLabel": "Confident beginner",
+     "time": "6–8 hours",
+     "pieces": [
+      {
+       "name": "Front bodice",
+       "count": 1,
+       "shape": "bodice-front",
+       "fold": true,
+       "note": "Square the neckline about 8 cm below the shoulder point."
+      },
+      {
+       "name": "Back bodice",
+       "count": 2,
+       "shape": "bodice-back",
+       "fold": false,
+       "note": "Two halves so a zip can go in the centre back."
+      },
+      {
+       "name": "Sleeve",
+       "count": 2,
+       "shape": "sleeve",
+       "fold": false,
+       "note": "Slash and spread the cap 6–8 cm, then gather it to fit."
+      },
+      {
+       "name": "Neck facing",
+       "count": 1,
+       "shape": "collar",
+       "fold": false,
+       "note": "Traced from the new neckline, 5 cm deep, interfaced."
+      },
+      {
+       "name": "Cuff casing",
+       "count": 2,
+       "shape": "strip",
+       "fold": true,
+       "note": "4 × 30 cm, folded to carry 1 cm elastic."
+      }
+     ],
+     "tools": [
+      "Sewing machine with zip foot",
+      "Fabric scissors or rotary cutter",
+      "Pins or clips",
+      "Safety pin",
+      "Iron"
+     ],
+     "skills": [
+      {
+       "name": "Gathering a sleeve cap",
+       "why": "Makes the puff: two rows of long stitches, pulled up evenly.",
+       "search": "how to gather a puff sleeve"
+      },
+      {
+       "name": "Square neckline facing",
+       "why": "Gives a clean edge and sharp corners at the neckline.",
+       "search": "square neckline facing tutorial"
+      },
+      {
+       "name": "Elastic casing",
+       "why": "Finishes the cuffs so the sleeves balloon.",
+       "search": "elastic casing sleeve hem tutorial"
+      },
+      {
+       "name": "Invisible zip",
+       "why": "Lets a fitted top go on without stretching.",
+       "search": "invisible zipper tutorial for beginners"
+      }
+     ],
+     "searches": [
+      "square neck puff sleeve top free sewing pattern",
+      "puff sleeve top sewing tutorial",
+      "free bodice block pattern"
+     ],
+     "tips": [
+      "Pre-wash the fabric. Cotton and linen can shrink 3–5%.",
+      "Mark the neckline corners with a dot and stitch exactly to them before you clip."
+     ]
+    },
+    "steps": [
+     {
+      "t": "Measure and choose a base",
+      "d": "Take bust, waist and nape-to-waist. Find a free basic bodice block in your size to draft from.",
+      "done": true
+     },
+     {
+      "t": "Draft the pieces",
+      "d": "Crop the bodice, square the neckline and widen the sleeve cap. Trace a facing from the new neckline.",
+      "done": false
+     },
+     {
+      "t": "Sew a test version",
+      "d": "Use an old sheet. Check the neckline sits flat and the bust fits, then fix the paper pattern.",
+      "done": false
+     },
+     {
+      "t": "Cut out",
+      "d": "Front on the fold, two backs, two sleeves, the facing and its interfacing.",
+      "done": false
+     },
+     {
+      "t": "Shoulders and facing",
+      "d": "Join the shoulders, attach the facing, clip the corners, understitch and press.",
+      "done": false
+     },
+     {
+      "t": "Set the sleeves",
+      "d": "Gather the caps and sew them in flat before closing the sides.",
+      "done": false
+     },
+     {
+      "t": "Close the sides",
+      "d": "One seam on each side, from cuff to hem. Finish the seam allowances.",
+      "done": false
+     },
+     {
+      "t": "Zip and hem",
+      "d": "Put the invisible zip in the centre back, then turn up a narrow hem.",
+      "done": false
+     },
+     {
+      "t": "Cuffs",
+      "d": "Sew the casings, thread elastic cut to your arm, and close them.",
+      "done": false
+     }
+    ],
+    "materials": [
+     {
+      "item": "Cotton poplin or light linen",
+      "amount": "1.5 m × 140 cm",
+      "note": "Light to medium weight so the sleeves hold their shape. Wash it before cutting.",
+      "have": true,
+      "fromStash": ""
+     },
+     {
+      "item": "Lightweight fusible interfacing",
+      "amount": "0.3 m",
+      "note": "For the neck facing.",
+      "have": false,
+      "fromStash": ""
+     },
+     {
+      "item": "Invisible zip",
+      "amount": "1 × 35 cm",
+      "note": "Skip it if you shirr the back instead.",
+      "have": false,
+      "fromStash": ""
+     },
+     {
+      "item": "Elastic",
+      "amount": "0.5 m × 1 cm",
+      "note": "For the sleeve cuffs.",
+      "have": false,
+      "fromStash": ""
+     },
+     {
+      "item": "All-purpose thread",
+      "amount": "1 spool",
+      "note": "Match the fabric.",
+      "have": false,
+      "fromStash": ""
+     }
+    ],
+    "pins": [],
+    "notes": "",
+    "rows": 0,
+    "patternJson": "{\"type\":\"sewing\",\"example\":true,\"meas\":null,\"defaulted\":[],\"units\":\"cm\",\"spec\":{\"fit\":\"Close but easy: 6 cm of ease at the bust, cropped at the waist.\",\"fabric\":\"cotton poplin or light linen\",\"seamAllowance\":1.5,\"hemAllowance\":2,\"pieces\":[{\"name\":\"Front bodice\",\"type\":\"bodice\",\"cut\":1,\"fold\":true,\"params\":{\"side\":\"front\",\"length\":40,\"ease\":6,\"neckline\":\"square\",\"neckWidth\":9,\"neckDepth\":11,\"flare\":1},\"note\":\"\"},{\"name\":\"Back bodice\",\"type\":\"bodice\",\"cut\":2,\"fold\":false,\"params\":{\"side\":\"back\",\"length\":40,\"ease\":6,\"neckline\":\"round\",\"neckWidth\":9,\"neckDepth\":3,\"flare\":1},\"note\":\"The centre back seam holds the zip.\"},{\"name\":\"Sleeve\",\"type\":\"sleeve\",\"cut\":2,\"fold\":false,\"params\":{\"length\":24,\"ease\":6,\"puff\":14,\"hemWidth\":40},\"note\":\"Gather the cap to fit the armhole.\"},{\"name\":\"Neck binding\",\"type\":\"rect\",\"cut\":1,\"fold\":false,\"params\":{\"width\":75,\"height\":4,\"bias\":true},\"note\":\"Used instead of a facing.\"},{\"name\":\"Cuff casing\",\"type\":\"rect\",\"cut\":2,\"fold\":false,\"params\":{\"width\":30,\"height\":4},\"note\":\"Carries 1 cm elastic.\"}],\"notes\":[\"Sew a test bodice first and check that the neckline sits flat.\"]}}",
+    "createdAtDaysAgo": 6,
+    "updatedAtDaysAgo": 1
+   }
+  },
+  {
+   "id": "demo-tote",
+   "data": {
+    "kind": "project",
+    "title": "Granny-square market tote",
+    "craft": "crochet",
+    "status": "making",
+    "example": true,
+    "photo": null,
+    "plan": null,
+    "steps": [
+     {
+      "t": "Make 12 granny squares",
+      "d": "Four rounds each, changing colour at the corners. About 20 minutes a square.",
+      "done": true
+     },
+     {
+      "t": "Weave in ends and block",
+      "d": "Pin each square to 13 cm and steam it lightly.",
+      "done": true
+     },
+     {
+      "t": "Join into a tube",
+      "d": "Two rows of six, joined with single crochet on the right side.",
+      "done": false
+     },
+     {
+      "t": "Add the base",
+      "d": "Join three squares across the bottom, or work rounds of dc into the lower edge.",
+      "done": false
+     },
+     {
+      "t": "Crochet the straps",
+      "d": "Two strips of 5 sc, about 55 cm long, sewn on firmly inside the top edge.",
+      "done": false
+     }
+    ],
+    "materials": [
+     {
+      "item": "Cotton DK yarn",
+      "amount": "4 × 50 g, three colours",
+      "note": "Cotton keeps its shape when the bag is full.",
+      "have": true,
+      "fromStash": ""
+     },
+     {
+      "item": "4 mm crochet hook",
+      "amount": "",
+      "note": "",
+      "have": true,
+      "fromStash": ""
+     },
+     {
+      "item": "Tapestry needle",
+      "amount": "",
+      "note": "For weaving in ends.",
+      "have": true,
+      "fromStash": ""
+     },
+     {
+      "item": "Cotton fabric for a lining",
+      "amount": "0.5 m",
+      "note": "Optional, stops small things slipping through.",
+      "have": false,
+      "fromStash": ""
+     }
+    ],
+    "pins": [
+     {
+      "id": "pn-demo1",
+      "url": "https://www.youtube.com/results?search_query=classic+granny+square+tutorial",
+      "title": "YouTube: classic granny square tutorial",
+      "kind": "tutorial",
+      "note": "watch the corner turns",
+      "main": true,
+      "at": 0
+     }
+    ],
+    "notes": "Squares 9 to 12 in the sage colourway.",
+    "rows": 14,
+    "createdAtDaysAgo": 12,
+    "updatedAtDaysAgo": 0
+   }
+  },
+  {
+   "id": "demo-skirt",
+   "data": {
+    "kind": "project",
+    "title": "Linen wrap skirt",
+    "craft": "sewing",
+    "status": "finished",
+    "example": true,
+    "photo": null,
+    "plan": null,
+    "steps": [
+     {
+      "t": "Wash and press the linen",
+      "d": "",
+      "done": true
+     },
+     {
+      "t": "Cut the front panels, back and waistband",
+      "d": "Two fronts, one back on the fold, one long waistband.",
+      "done": true
+     },
+     {
+      "t": "Sew the side seams and finish them",
+      "d": "French seams, so the inside is neat.",
+      "done": true
+     },
+     {
+      "t": "Hem the wrap edges and the bottom",
+      "d": "Narrow double-fold hem.",
+      "done": true
+     },
+     {
+      "t": "Attach the waistband and ties",
+      "d": "",
+      "done": true
+     }
+    ],
+    "materials": [
+     {
+      "item": "Midweight linen",
+      "amount": "1.8 m × 140 cm",
+      "note": "",
+      "have": true,
+      "fromStash": ""
+     },
+     {
+      "item": "Matching thread",
+      "amount": "1 spool",
+      "note": "",
+      "have": true,
+      "fromStash": ""
+     }
+    ],
+    "pins": [],
+    "notes": "Wore it to the market the day I finished it.",
+    "rows": 0,
+    "createdAtDaysAgo": 40,
+    "updatedAtDaysAgo": 21,
+    "finishedAtDaysAgo": 21
+   }
+  },
+  {
+   "id": "demo-cardi",
+   "data": {
+    "kind": "project",
+    "title": "Cropped mohair cardigan",
+    "craft": "crochet",
+    "status": "someday",
+    "example": true,
+    "photo": null,
+    "plan": null,
+    "steps": [
+     {
+      "t": "Choose a yarn and swatch",
+      "d": "Mohair-silk held with a strand of fingering wool.",
+      "done": false
+     },
+     {
+      "t": "Find or write a pattern",
+      "d": "Raglan, worked top down, so it can be tried on as it grows.",
+      "done": false
+     }
+    ],
+    "materials": [],
+    "pins": [],
+    "notes": "",
+    "rows": 0,
+    "createdAtDaysAgo": 3,
+    "updatedAtDaysAgo": 3
+   }
+  },
+  {
+   "id": "demo-yarn",
+   "data": {
+    "kind": "stash",
+    "type": "yarn",
+    "name": "Cotton DK",
+    "color": "#9caf88",
+    "colorName": "Sage",
+    "amount": 3,
+    "unit": "balls",
+    "weight": "DK",
+    "fiber": "100% cotton",
+    "fabricType": "",
+    "width": "",
+    "notes": "Left over from the tote.",
+    "photo": null,
+    "createdAtDaysAgo": 10,
+    "updatedAtDaysAgo": 10
+   }
+  },
+  {
+   "id": "demo-fabric",
+   "data": {
+    "kind": "stash",
+    "type": "fabric",
+    "name": "Linen-cotton blend",
+    "color": "#e9c9c2",
+    "colorName": "Blush",
+    "amount": 2,
+    "unit": "m",
+    "weight": "",
+    "fiber": "",
+    "fabricType": "woven, light",
+    "width": "140 cm",
+    "notes": "",
+    "photo": null,
+    "createdAtDaysAgo": 30,
+    "updatedAtDaysAgo": 30
+   }
+  }
+ ]
+}

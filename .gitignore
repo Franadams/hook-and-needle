@@ -1,0 +1,11 @@
+# your API key and your board never go to GitHub
+.env
+.env.*
+!.env.example
+data/
+*.sqlite3*
+# local Python environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
